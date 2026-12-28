@@ -1,0 +1,334 @@
+<dashboard version="2" theme="dark">
+  <label>ES Disposition &amp; Status Manager for Splunk - Guide</label>
+  <description>How to use the app, step by step.</description>
+  <definition><![CDATA[
+{
+  "title": "ES Disposition & Status Manager for Splunk - Guide",
+  "description": "How to use the app, step by step.",
+  "dataSources": {},
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#A855F7",
+        "strokeOpacity": 0.6,
+        "rx": 10
+      }
+    },
+    "viz_2": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/es_disposition_manager_for_splunk/icons/app.png",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_3": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## ES Disposition & Status Manager for Splunk - Guide\nHow to use the app, step by step.",
+        "fontColor": "#E6E9EE",
+        "fontSize": "large"
+      }
+    },
+    "viz_4": {
+      "type": "splunk.markdown",
+      "title": "",
+      "options": {
+        "backgroundColor": "#171A20",
+        "markdown": "# ES Disposition & Status Manager for Splunk\n\nManage reviewstatuses.conf from a page instead of a support ticket: add or rename dispositions, edit descriptions, disable default codes, keep a display order and categories, and see how each disposition is used.\n\n## How to use it\n1. Review usage on *Overview* (unused dispositions are red).\n2. On *Manage*, type the stanza, label and description, keep dry run on, submit and read the preview.\n3. Switch dry run off and submit again to write. Disabled dispositions disappear from Incident Review.\n\n### Alerting\nEvery alert ships **disabled**. Open *Settings > Searches, reports, and alerts*, enable the ones you need and add actions:\n- **Email**: built in, set the recipients.\n- **Microsoft Teams**: use the built-in *Webhook* action with a Teams workflow URL.\n- **ServiceNow event or incident**: install the *Splunk Add-on for ServiceNow* and add its *ServiceNow Event Integration* or *ServiceNow Incident Integration* action.\n\n### Requirements and compatibility\nSplunk Enterprise 9.2+ and Splunk Cloud Platform. The 3D hero panel needs Dashboard Studio support for custom visualizations (Splunk Cloud 10.1.2507+ / Enterprise 10.2+); on older versions only that panel stays empty.\n\n### Support\nDeveloper supported. Contact: ali.zemour@gmail.com\n",
+        "fontColor": "#E6E9EE"
+      }
+    },
+    "tab_0_bg": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/es_disposition_manager_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_0_icon": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/es_disposition_manager_for_splunk/icons/home.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/es_disposition_manager_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_0_label": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Overview**](/app/es_disposition_manager_for_splunk/overview)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "tab_1_bg": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/es_disposition_manager_for_splunk/manage",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_1_icon": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/es_disposition_manager_for_splunk/icons/cog.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/es_disposition_manager_for_splunk/manage",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_1_label": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Manage**](/app/es_disposition_manager_for_splunk/manage)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "tab_2_bg": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#A855F7",
+        "fillOpacity": 0.95,
+        "strokeColor": "#A855F7",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/es_disposition_manager_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_2_icon": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/es_disposition_manager_for_splunk/icons/book_on.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/es_disposition_manager_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_2_label": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Guide**](/app/es_disposition_manager_for_splunk/guide)",
+        "fontColor": "#FFFFFF",
+        "fontSize": "small"
+      }
+    }
+  },
+  "inputs": {},
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {}
+        }
+      }
+    },
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "globalInputs": [],
+    "structure": [
+      {
+        "item": "tab_0_bg",
+        "type": "block",
+        "position": {
+          "x": 10,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "tab_0_icon",
+        "type": "block",
+        "position": {
+          "x": 22,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "tab_0_label",
+        "type": "block",
+        "position": {
+          "x": 52,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "tab_1_bg",
+        "type": "block",
+        "position": {
+          "x": 218,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "tab_1_icon",
+        "type": "block",
+        "position": {
+          "x": 230,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "tab_1_label",
+        "type": "block",
+        "position": {
+          "x": 260,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "tab_2_bg",
+        "type": "block",
+        "position": {
+          "x": 426,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "tab_2_icon",
+        "type": "block",
+        "position": {
+          "x": 438,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "tab_2_label",
+        "type": "block",
+        "position": {
+          "x": 468,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 10,
+          "y": 56,
+          "w": 1420,
+          "h": 104
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 26,
+          "y": 72,
+          "w": 72,
+          "h": 72
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 112,
+          "y": 68,
+          "w": 980,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 10,
+          "y": 174,
+          "w": 1420,
+          "h": 700
+        }
+      }
+    ],
+    "options": {
+      "width": 1440,
+      "height": 908,
+      "display": "auto-scale",
+      "backgroundColor": "#0E1014",
+      "backgroundImage": {
+        "src": "/static/app/es_disposition_manager_for_splunk/bg.svg",
+        "sizeType": "cover"
+      },
+      "submitButton": false
+    }
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>
